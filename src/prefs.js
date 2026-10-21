@@ -381,7 +381,8 @@ const SCHEMA = {
   // transparent pet window as an opaque black square once part of it leaves
   // the virtual desktop (edge snap / mini mode). Read once at startup, before
   // app ready, because Electron can only turn GPU acceleration off then — a
-  // change takes effect on the next launch. Windows-only in effect.
+  // change takes effect on the next launch. #66: on Linux it is the escape
+  // hatch for a desktop that lags while Clawd is running. No effect on macOS.
   disableHardwareAcceleration: { type: "boolean", default: false },
   // Text-window zoom (bubbles, HUD, dashboard, settings, resume input). The
   // pet itself scales via `size` and is never zoomed. `textScale` is the

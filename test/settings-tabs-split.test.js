@@ -760,6 +760,13 @@ describe("settings tab split", () => {
     ]);
   });
 
+  it("shows the hardware acceleration switch on Windows and Linux only", () => {
+    for (const [platform, shown] of [["Win32", true], ["Linux x86_64", true], ["MacIntel", false]]) {
+      const general = createHarness({ tab: "general", platform });
+      assert.strictEqual(general.getSwitch("disableHardwareAcceleration") !== null, shown, platform);
+    }
+  });
+
   it("patches every independent sync branch in place for its own key", async () => {
     const textScaleContext = { percent: 100 };
     const general = createHarness({

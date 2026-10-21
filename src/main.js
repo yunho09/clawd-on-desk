@@ -359,8 +359,9 @@ const _initialPrefsLoad = prefsModule.load(PREFS_PATH);
 // closed until restart in either case.
 const _initialPrefsRecovered = _initialPrefsLoad.recovered === true;
 // #1183: must run before app ready, so it reads the startup snapshot directly
-// instead of waiting for the settings controller.
-if (isWin && _initialPrefsLoad.snapshot && _initialPrefsLoad.snapshot.disableHardwareAcceleration === true) {
+// instead of waiting for the settings controller. #66: Linux too, where the
+// GPU-drawn transparent pet window can make the whole desktop sluggish.
+if ((isWin || isLinux) && _initialPrefsLoad.snapshot && _initialPrefsLoad.snapshot.disableHardwareAcceleration === true) {
   app.disableHardwareAcceleration();
 }
 const _initialPrefsRecoveryBackupFailed = _initialPrefsLoad.recoveryBackupFailed === true;

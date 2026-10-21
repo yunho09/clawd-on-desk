@@ -476,9 +476,9 @@
         labelKey: "rowKeepAwakeWhileWorking",
         descKey: "rowKeepAwakeWhileWorkingDesc",
       }),
-      // #1183: Windows-only, like the switch it backs (main.js reads it at
-      // startup only on win32).
-      ...(i18n && i18n.IS_WIN ? [helpers.buildSwitchRow({
+      // #1183, #66: Windows and Linux, like the switch it backs (main.js reads
+      // it at startup only on win32 and linux).
+      ...(i18n && !i18n.IS_MAC ? [helpers.buildSwitchRow({
         key: "disableHardwareAcceleration",
         labelKey: "rowDisableHardwareAcceleration",
         descKey: "rowDisableHardwareAccelerationDesc",
